@@ -1,0 +1,197 @@
+---
+import { appLinks } from '../data/homepage';
+import GooglePlayIcon from '../components/GooglePlayIcon.astro';
+
+const site = 'https://velko.win';
+const pageUrl = `${site}/get/`;
+const title = 'Obter o Velko — surf, kite, wing foil e SUP';
+const description = 'Leva o Velko contigo. Encontra equipamento de desportos de água de riders, escolas e lojas na app para iPhone e Android.';
+const ogImage = `${site}/assets/og-share.jpg`;
+---
+<!doctype html>
+<html lang="pt-PT" data-locale="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ iosUrl: appLinks.ios, androidUrl: appLinks.android }}>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var locale = params.get('lang') === 'en' ? 'en' : 'pt';
+        document.documentElement.dataset.locale = locale;
+        document.documentElement.lang = locale === 'en' ? 'en' : 'pt-PT';
+
+        var nav = window.navigator || {};
+        var ua = nav.userAgent || '';
+        var platform = (nav.userAgentData && nav.userAgentData.platform) || nav.platform || '';
+        var isKindle = /Silk|Kindle|KF[A-Z]{2,4}\b/i.test(ua);
+        var isAndroid = (/Android/i.test(ua) || /Android/i.test(platform)) && !isKindle;
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || /^(iPhone|iPad|iPod)/i.test(platform) ||
+          ((/Macintosh/i.test(ua) || platform === 'MacIntel') && (nav.maxTouchPoints || 0) > 1);
+        var os = isAndroid ? 'android' : isIOS ? 'ios' : 'other';
+        document.documentElement.dataset.os = os;
+
+        // Keep desktop visitors here so this URL also works as a QR destination.
+        // Manual links remain available if a mobile browser blocks navigation.
+        if (params.has('noredirect') || os === 'other') return;
+        document.documentElement.dataset.redirecting = 'true';
+        window.location.replace(os === 'ios' ? iosUrl : androidUrl);
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#073e43" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="Velko" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Velko — aluga equipamento, vive mais." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Velko — aluga equipamento, vive mais." />
+    <meta name="apple-itunes-app" content="app-id=6829442646" />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="wordmark" data-home-link aria-label="Velko, início">velko<span aria-hidden="true">.</span></a>
+      <nav aria-label="Idioma / Language">
+        <a href="/get/?lang=en&noredirect" lang="en" data-copy="pt">English </a>
+        <a href="/get/?lang=pt&noredirect" lang="pt-PT" data-copy="en">Português </a>
+      </nav>
+    </header>
+    <main>
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-copy="pt">LEVA O VELKO CONTIGO</span>
+        <span data-copy="en" lang="en">TAKE VELKO WITH YOU</span>
+      </div>
+      <h1>
+        <span data-copy="pt">Menos bagagem.<br /><em>Mais mar.</em></span>
+        <span data-copy="en" lang="en">Less owning.<br /><em>More riding.</em></span>
+      </h1>
+      <p class="description">
+        <span data-copy="pt">Surf, kite, wing foil e SUP. Encontra o equipamento para a tua próxima sessão na app.</span>
+        <span data-copy="en" lang="en">Surf, kite, wing foil and SUP. Find the gear for your next session in the app.</span>
+      </p>
+      <div class="stores" aria-label="App stores">
+        <a class="store ios" href={appLinks.ios}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z" /></svg>
+          <span class="store-label">
+            <small><span data-copy="pt">Descarregar na</span><span data-copy="en" lang="en">Download on the</span></small>
+            <strong>App Store</strong>
+          </span>
+          
+        </a>
+        <a class="store android" href={appLinks.android}>
+          <GooglePlayIcon light />
+          <span class="store-label">
+            <small><span data-copy="pt">Obter no</span><span data-copy="en" lang="en">Get it on</span></small>
+            <strong>Google Play</strong>
+          </span>
+        </a>
+      </div>
+      <p class="status" id="redirect-status" role="status" aria-live="polite"></p>
+      <a class="home-link" href="/" data-home-link>
+        <span data-copy="pt">Conhece o Velko</span>
+        <span data-copy="en" lang="en">Discover Velko</span>
+        
+      </a>
+    </main>
+    <footer>
+      <span data-copy="pt">Aluga equipamento. Vive mais.</span>
+      <span data-copy="en" lang="en">Rent gear. Live more.</span>
+      <a href={`mailto:${appLinks.supportEmail}`}>
+        <span data-copy="pt">Precisas de ajuda?</span>
+        <span data-copy="en" lang="en">Need a hand?</span>
+      </a>
+    </footer>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var english = root.dataset.locale === 'en';
+        document.querySelectorAll('[data-home-link]').forEach(function (link) {
+          link.setAttribute('href', english ? '/en/' : '/');
+        });
+        var wordmark = document.querySelector('.wordmark');
+        if (wordmark && english) wordmark.setAttribute('aria-label', 'Velko, home');
+        if (english) {
+          document.title = 'Get Velko — surf, kite, wing foil & SUP';
+          var description = document.querySelector('meta[name="description"]');
+          if (description) description.setAttribute('content', 'Take Velko with you. Find water sports equipment from riders, schools and shops in the app for iPhone and Android.');
+        }
+        var status = document.getElementById('redirect-status');
+        if (!status || root.dataset.redirecting !== 'true') return;
+        var store = root.dataset.os === 'ios' ? 'App Store' : 'Google Play';
+        status.textContent = english
+          ? 'Opening ' + store + '… You can also use the buttons above.'
+          : 'A abrir ' + store + '… Também podes usar os botões acima.';
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { color-scheme: light; background: #f5f4eb; color: #073e43; }
+  :global(body) {
+    min-width: 280px;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0 clamp(1.25rem, 5vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Avenir Next', 'Trebuchet MS', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :global([data-copy='en']) { display: none; }
+  :global(html[data-locale='en'] [data-copy='pt']) { display: none; }
+  :global(html[data-locale='en'] [data-copy='en']) { display: inline; }
+  :global(a) { color: inherit; text-decoration: none; }
+  :global(a:focus-visible) { outline: 3px solid #073e43; outline-offset: 6px; }
+  header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+  header { padding-block: 1.8rem; border-bottom: 1px solid #073e4326; }
+  .wordmark { font-size: 2rem; font-weight: 800; letter-spacing: -.08em; }
+  .wordmark span { color: #71882a; }
+  nav a, .home-link, footer { font-size: .85rem; }
+  nav a { display: inline-flex; gap: .75rem; align-items: center; padding: .6rem 0; }
+  main { width: min(100%, 46rem); margin: auto; padding-block: clamp(4rem, 9vh, 7rem); }
+  .eyebrow { display: flex; align-items: center; gap: .6rem; font-size: .66rem; font-weight: 700; letter-spacing: .14em; }
+  .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #7b8e3c; }
+  h1 { margin: 1.6rem 0 1.7rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.2rem, 9.8vw, 6rem); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; }
+  h1 em { font-weight: 400; }
+  .description { max-width: 28rem; margin: 0 0 2.3rem; color: #466467; font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.65; }
+  .stores { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .store { display: flex; flex: 1 1 12rem; gap: .9rem; align-items: center; min-height: 5rem; padding: 1rem 1.25rem; border: 1px solid #073e43; background: #073e43; color: #f5f4eb; border-radius: .2rem; transition: background .2s, color .2s; }
+  .store:hover { background: #c9ee72; color: #073e43; }
+  .store svg { width: 1.8rem; height: 1.8rem; flex-shrink: 0; }
+  .store :global(.google-play-icon) { width: 1.8rem; height: 1.8rem; }
+  .store:hover :global(.google-play-icon) { filter: none; }
+  .store-label { display: flex; flex-direction: column; gap: .2rem; }
+  .store small { font-size: .65rem; }
+  .store strong { font-size: 1.1rem; font-weight: 600; }
+  .arrow { margin-left: auto; font-size: 1.5rem; }
+  :global(html[data-os='ios']) .ios, :global(html[data-os='android']) .android { order: -1; background: #c9ee72; color: #073e43; }
+  :global(html[data-os='android']) .android :global(.google-play-icon) { filter: none; }
+  .status { max-width: 30rem; color: #466467; font-size: .85rem; line-height: 1.5; }
+  .status:empty { display: none; }
+  .home-link { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 1rem; margin-top: 1.7rem; text-decoration: underline; text-underline-offset: .3em; }
+  footer { padding-block: 1.5rem; border-top: 1px solid #073e4326; color: #466467; line-height: 1.5; }
+  footer a { text-decoration: underline; text-underline-offset: .3em; }
+  @media (max-width: 420px) {
+    .store { flex-basis: 100%; }
+    footer { flex-direction: column; align-items: flex-start; gap: .65rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .store { transition: none; } }
+</style>

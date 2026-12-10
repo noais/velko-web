@@ -1,0 +1,158 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
+import { velkoOperator, complaintsBookUrl } from '../data/velkoOperator';
+
+interface Props {
+  title?: string;
+  description?: string;
+  heading?: string;
+  lastUpdated?: string;
+  lang?: string;
+  alternate?: { href: string; label: string };
+  frontmatter?: Record<string, any>;
+}
+
+// Markdown policy pages and Astro support pages share the same shell.
+const { frontmatter = {}, ...pageProps } = Astro.props;
+const {
+  title = 'Velko',
+  description = 'Help and information for the Velko water sports rental community.',
+  heading = title,
+  lastUpdated,
+  lang = 'en',
+  alternate,
+} = { ...frontmatter, ...pageProps };
+const pt = lang.startsWith('pt');
+const t = pt
+  ? { home: 'Início', support: 'Apoio', get: 'Descarregar a app', privacy: 'Privacidade', terms: 'Termos', deletion: 'Apagar conta', accessibility: 'Acessibilidade', updated: 'Última atualização:', skip: 'Saltar para o conteúdo', back: 'Voltar à Velko', pages: 'Informações', operator: 'Explorada por' }
+  : { home: 'Home', support: 'Support', get: 'Get the app', privacy: 'Privacy', terms: 'Terms', deletion: 'Delete account', accessibility: 'Accessibility', updated: 'Last updated:', skip: 'Skip to content', back: 'Back to Velko', pages: 'Information', operator: 'Operated by' };
+const home = pt ? '/' : '/en/';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://velko.win');
+const privacy = pt ? '/pt/privacidade/' : '/privacy/';
+const terms = pt ? '/pt/termos/' : '/terms/';
+const utilityPage = Astro.url.pathname.startsWith('/connect/');
+---
+
+<!doctype html>
+<html lang={pt ? 'pt-PT' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#06161C" />
+    <meta name="robots" content={utilityPage ? 'noindex, follow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    {alternate && <link rel="alternate" hreflang={pt ? 'en' : 'pt-PT'} href={new URL(alternate.href, canonical)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Velko" />
+    <meta property="og:locale" content={pt ? 'pt_PT' : 'en_GB'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://velko.win/assets/og-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{t.skip}</a>
+    <header class="site-header">
+      <nav class="site-nav" aria-label={t.pages}>
+        <a class="wordmark" href={home} aria-label={`Velko · ${t.home}`}>
+          <img class="brand-symbol" src="/assets/velko-wave.webp" alt="" width="45" height="26" />
+          Velko
+        </a>
+        <div class="nav-links">
+          <a class="support-link" href="/support/">{t.support}</a>
+          <a class="get-link" href="/get/">{t.get}</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="content" class="document" tabindex="-1">
+      <a class="back-link" href={home}>{t.back}</a>
+      <p class="eyebrow">Velko / {t.pages}</p>
+      <h1>{heading}</h1>
+      {lastUpdated && <p class="doc-meta">{t.updated} {lastUpdated}</p>}
+      {alternate && <p class="doc-alt"><a href={alternate.href} hreflang={pt ? 'en' : 'pt-PT'}>{alternate.label}</a></p>}
+      <div class="document-content"><slot /></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="wordmark" href={home}><img class="brand-symbol" src="/assets/velko-wave.webp" alt="" width="45" height="26" />Velko</a>
+        <nav class="footer-links" aria-label={t.pages}>
+          <a href="/support/">{t.support}</a>
+          <a href={privacy}>{t.privacy}</a>
+          <a href={terms}>{t.terms}</a>
+          <a href="/delete-account/">{t.deletion}</a>
+          <a href="/accessibility/">{t.accessibility}</a>
+          <a href={complaintsBookUrl}>Livro de Reclamações</a>
+        </nav>
+        <p class="operator">{t.operator} {velkoOperator.name} · NIPC {velkoOperator.nipc}<br />{velkoOperator.address} · <a href={`mailto:${velkoOperator.email}`}>{velkoOperator.email}</a></p>
+        <p class="copyright">© {new Date().getFullYear()} Velko</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: light; --bg: #f6f7f1; --ink: #10353d; --muted: #576c6d; --accent: #d6f76b; --line: #d5dfd9; font-family: Inter, sans-serif; background: var(--bg); color: var(--ink); }
+  * { box-sizing: border-box; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  a { color: #176471; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { color: #10353d; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #197789; outline-offset: 5px; }
+  .skip-link { position: absolute; top: .75rem; left: 1rem; z-index: 20; padding: 1rem; background: var(--ink); color: white; transform: translateY(-180%); }
+  .skip-link:focus { transform: none; }
+  .site-header { background: #06161c; border-bottom: 1px solid #213a40; }
+  .site-nav { display: flex; align-items: center; justify-content: space-between; min-height: 100px; max-width: 1240px; margin: auto; padding: 1.25rem 2rem; gap: 1rem; }
+  .wordmark { display: inline-flex; gap: .6rem; align-items: center; color: var(--ink); font-size: 1.9rem; font-weight: 800; letter-spacing: -.08em; text-decoration: none; line-height: 1; }
+  .brand-symbol { width: 45px; height: 26px; object-fit: contain; }
+  .site-header .wordmark, .site-header .support-link { color: #f0f3e9; }
+  .nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: .9rem; font-weight: 600; }
+  .nav-links a { text-decoration: none; }
+  .get-link { padding: .8rem 1.15rem; background: var(--accent); color: #06161c; border-radius: 999px; }
+  .get-link:hover { background: #e2fb8c; color: #06161c; }
+  .site-header a:focus-visible { outline-color: #d6f76b; }
+  .document { max-width: 800px; margin: 0 auto; padding: 3.5rem 2rem 6rem; outline: none; }
+  .back-link { display: inline-block; font-size: .85rem; text-decoration: none; margin-bottom: 3rem; }
+  .eyebrow { color: #356b6c; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; font-weight: 750; }
+  h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 650; letter-spacing: -.065em; line-height: 1.05; margin: .85rem 0 1.5rem; text-wrap: balance; }
+  .doc-meta, .doc-alt { color: var(--muted); font-size: .85rem; }
+  .doc-alt { margin: .75rem 0 2.25rem; }
+  .document-content { margin-top: 2.75rem; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .document-content p { margin: 1rem 0; }
+  .document-content h2 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.025em; margin: 2.75rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); scroll-margin-top: 2rem; }
+  .document-content h3 { font-size: 1.125rem; line-height: 1.4; margin-top: 2rem; }
+  .document-content li { margin-bottom: .65rem; padding-left: .2rem; }
+  .document-content ul, .document-content ol { padding-left: 1.4rem; }
+  .document-content strong { font-weight: 700; }
+  .document-content .doc-lead { font-size: 1.1rem; }
+  .document-content .notice, .document-content .doc-note { padding: 1rem 1.35rem; background: #e8eee1; border-left: 3px solid #459086; border-radius: 0 .4rem .4rem 0; }
+  .document-content .notice p { margin: .25rem 0; }
+  .document-content .doc-note { font-size: .9rem; margin-top: 2rem; }
+  .document-content .faq { border-top: 1px solid var(--line); margin: 2rem 0; }
+  .document-content details { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  .document-content summary { cursor: pointer; font-weight: 650; line-height: 1.5; padding-right: 1rem; }
+  .document-content details p { color: #3b555a; font-size: .95rem; }
+  .document-content .app-button { display: inline-block; padding: .75rem 1.5rem; color: var(--ink); background: var(--accent); border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .site-footer { background: #10353d; color: #f0f3e9; }
+  .footer-inner { max-width: 1240px; margin: auto; padding: 3rem 2rem 2rem; }
+  .site-footer .wordmark { color: #f0f3e9; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; margin: 2rem 0; font-size: .85rem; }
+  .site-footer a { color: #e4ecdf; }
+  .operator, .copyright { color: #b7c8c3; font-size: .75rem; line-height: 1.8; }
+  .operator a { color: inherit; }
+  .copyright { margin-top: 1.5rem; }
+  @media (max-width: 600px) { .site-nav { padding: 1.1rem 1.25rem; } .document { padding: 2.25rem 1.25rem 4rem; } .nav-links { gap: .9rem; font-size: .8rem; } .wordmark { font-size: 1.8rem; } .get-link { padding: .75rem .9rem; } .back-link { margin-bottom: 2rem; } .footer-inner { padding: 2.5rem 1.25rem 1.5rem; } }
+  @media (max-width: 370px) { .support-link { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+</style>

@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+---
+<Site title="Página não encontrada · Velko" description="Volta ao Velko para encontrares equipamento para a tua próxima sessão." noindex>
+  <main class="not-found container">
+    <a class="wordmark" href="/"><img src="/assets/velko-wave.webp" alt="" width="45" height="26" />Velko</a>
+    <p class="eyebrow">404</p>
+    <h1>Esta onda já passou.</h1>
+    <p>A página que procuras não está aqui.<br /><span lang="en">This page couldn't be found.</span></p>
+    <div><a class="button button-primary" href="/">Voltar ao início</a><a class="button button-secondary" href="/en/" lang="en">English homepage</a></div>
+  </main>
+</Site>
+<style>
+  .not-found { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; padding-block: 4rem; }
+  .wordmark { margin-bottom: 2rem; }
+  .eyebrow { color: var(--lime); }
+  h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -.06em; line-height: 1.1; }
+  main > p:not(.eyebrow) { color: var(--mist); line-height: 1.9; }
+  main > div { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; }
+</style>

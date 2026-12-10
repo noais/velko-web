@@ -1,0 +1,64 @@
+Velko website asset provenance
+Prepared from existing project assets; only resizing, format conversion and compression performed.
+
+velko-wave.png / velko-wave.webp
+  Source: velko-ios/Packages/VelkoDesign/Sources/DesignSystem/Resources/CoastalAssets.xcassets/VelkoWave.imageset/velko-wave.png
+  Existing approved two-wave Velko artwork with transparency. Original proportions preserved.
+
+hero-surf.webp / hero-surf-640.webp
+  Source: velko-ios/Packages/VelkoDesign/Sources/DesignSystem/Resources/CoastalAssets.xcassets/WelcomeSurf.imageset/welcome-surf.png
+  Existing generated brand artwork. See velko-ios/docs/design/WATER_SPORTS_REDESIGN.md.
+  Illustrative image; no real location, customer or inventory claim.
+
+screen-explore.webp / screen-map.webp
+  Source: velko-ios/metadata/screenshots/raw/en-US/01-explore.png and 02-map.png.
+screen-handover.webp
+  Source: velko-android/tools/store-screenshots/raw/en-US/06-handover.png.
+  Screens demonstrate the product using fake services, mock owners/listings and stock photos.
+  These are previews, not live inventory, live availability or customer endorsements.
+  Handover uses the Android capture because all four example slots are populated.
+  Apple/Google map attribution present in the original UI must remain visible.
+
+sport-surf.webp
+  Source: velko-ios/metadata/screenshots/stock-photos/surfboard-1.jpg
+  Jonathan Borba, Surfboards on a Beach:
+  https://www.pexels.com/photo/surfboards-on-a-beach-19563441/
+sport-kitesurf.webp
+  Source: velko-ios/metadata/screenshots/stock-photos/kite-2.jpg
+  MPL Original, Dynamic Kite Surfing Adventure on a Sunny Beach:
+  https://www.pexels.com/photo/dynamic-kite-surfing-adventure-on-a-sunny-beach-28860322/
+sport-wing.webp
+  Source: velko-android/app/src/androidTest/assets/store-photos/wing-set.jpg
+  Depicts wing foil equipment. The source screenshot README identifies stock-photos as Pexels assets;
+  individual photographer/page is not recorded for this file in the existing credit inventory.
+sport-sup.webp
+  Source: velko-android/app/src/androidTest/assets/store-photos/sup-inflatable.jpg
+  Depicts an inflatable paddleboard. The source screenshot README identifies stock-photos as Pexels assets;
+  individual photographer/page is not recorded for this file in the existing credit inventory.
+  Generic category image; do not identify its location as Portugal or as a Velko listing.
+
+Stock licence/provenance reference:
+  https://www.pexels.com/license/
+  velko-ios/metadata/screenshots/CREDITS.md (licence reviewed by source project on 2026-11-01)
+  velko-android/tools/store-screenshots/README.md
+  No endorsement by depicted people or equipment brands is implied.
+
+favicon-64.png / apple-touch-icon.png
+  Copied unchanged from portfolio/public/velko/.
+  Existing Velko icon artwork.
+  These square icon files are for browser/app metadata; use transparent velko-wave for the page wordmark.
+
+Portuguese product preview variants:
+  screen-explore-pt.webp: velko-ios/metadata/screenshots/raw/pt-PT/01-explore.png
+  screen-map-pt.webp: velko-ios/metadata/screenshots/raw/pt-PT/02-map.png
+  screen-handover-pt.webp: velko-android/tools/store-screenshots/raw/pt-PT/06-handover.png
+  Canonical pt-PT demo captures, resized to 660 pixels wide with preserved aspect ratio.
+  WebP quality 80; the same fake-services/illustrative-listings provenance applies.
+
+Web-specific generated assets (10 December 2026):
+- og-share.jpg replaces the portfolio social image. Rendered with scripts/generate-social-card.mjs from approved Velko artwork and mark; it carries no launch-status claim.
+- download-qr.svg encodes https://velko.win/get/ with a four-module quiet zone and medium error correction, generated locally using qrcode.react. It contains no tracking identifier.
+
+Google Play icon (10 December 2026):
+- google-play-icon.png: user-supplied 64 x 64 transparent PNG, copied unchanged from the supplied attachment.
+- Rendered in black on light controls and in white with CSS inversion on dark backgrounds.

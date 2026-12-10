@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /get/
+Disallow: /connect/
+
+Sitemap: https://velko.win/sitemap-index.xml

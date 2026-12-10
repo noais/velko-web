@@ -1,0 +1,9 @@
+---
+interface Props { light?: boolean; }
+const { light = false } = Astro.props;
+---
+<img class:list={['google-play-icon', { light }]} src="/assets/google-play-icon.png" width="64" height="64" alt="" aria-hidden="true" />
+<style>
+  .google-play-icon { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+  .light { filter: invert(1); }
+</style>
