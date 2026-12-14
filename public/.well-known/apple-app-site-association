@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["Q4MVRZH2CL.dev.velko.app"],
+        "components": [
+          { "/": "/l/*", "comment": "A shared listing" },
+          { "/": "/invite/*", "comment": "An invite code" }
+        ]
+      }
+    ]
+  }
+}

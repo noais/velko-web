@@ -32,6 +32,12 @@ The build produces static files in `dist/`. `verify` checks generated page metad
 
 The site has no tracking, analytics or contact-form backend. Owner enquiries open the existing public support email. Screenshots demonstrate the app using mock listings; they are not live inventory.
 
+## Shared links (apps 1.2.3)
+
+The apps share listings as `https://velko.win/l/<listing id>` and invites as `https://velko.win/invite/<code>` (server `app_config.share_link_host`). With the app installed, iOS Universal Links and Android App Links open it, using `public/.well-known/apple-app-site-association` (team `Q4MVRZH2CL`, bundle `dev.velko.app`) and `public/.well-known/assetlinks.json`. Without the app, GitHub Pages serves `404.astro`, which shows an "Open in the Velko app" button (`velko://listing/<id>`, `velko://invite/<code>`) and the store links.
+
+`assetlinks.json` needs the Play app signing key's SHA-256 in place of `REPLACE_WITH_PLAY_APP_SIGNING_SHA256` (Play Console → Test and release → App integrity → App signing). Until then Android opens these links in the browser page.
+
 ## Production deployment
 
 Repository: https://github.com/noais/velko-web
