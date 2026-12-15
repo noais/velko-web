@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "dev.velko.android",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_PLAY_APP_SIGNING_SHA256"]
+      "sha256_cert_fingerprints": ["54:30:F8:15:41:5A:D6:77:59:3F:B7:10:08:FE:44:18:07:95:C3:77:18:BD:66:92:C2:74:6A:F7:AA:AD:4E:3D"]
     }
   }
 ]
