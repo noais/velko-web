@@ -3,7 +3,7 @@ layout: ../../layouts/Document.astro
 title: Velko — Privacy Policy
 description: How Velko, the water sports gear rental app, collects, uses and protects your data.
 heading: Privacy Policy
-lastUpdated: 9 December 2026
+lastUpdated: 16 December 2026
 lang: en
 alternate:
   href: /pt/privacidade/
@@ -52,13 +52,16 @@ Velko is not required to appoint a data protection officer (GDPR Art. 37): its c
   - A push notification token, if you turn notifications on.
   - **Crash and diagnostic reports**, sent automatically when the app crashes or freezes (and, on iPhone, when it uses unusual amounts of battery or storage): what went wrong inside the app, the device model, and your app and OS versions. On iPhone they come from Apple's MetricKit; on Android, from the app's own crash and "app not responding" reporting. Reports sent while you're signed in are linked to your account. We use them only to find and fix problems.
 - **Location (Android only, optional).** If you allow it, the Android app uses your **approximate (coarse) location** once to search near you. It is not stored by Velko. The iOS app doesn't use your device location.
+- **Saved searches (optional).** If you ask to be told about new gear, the sport, the kind of gear and the place of each search you save. We use them only to send you that notification.
+- **Calendar link (optional).** If you add your rentals to your own calendar, Velko makes a private link that shows your confirmed rentals (the gear, the dates and the area) to whoever has it. Keep it to yourself. Replacing it in Settings makes the old one stop working.
+- **Anonymous usage statistics (optional).** Only if you say yes when the app asks. They aren't tied to you: see "Anonymous usage statistics" below.
 
 ### What you must give, and what is optional
 
 - **Required for an account:** an email address (or an Apple or Google account), a display name, and your acceptance of the Terms with the 18+ confirmation. Without them we can't open an account.
 - **Required to book:** the booking details and the checkout safety confirmation. To pay: a Multibanco reference, an MB WAY phone number or a card, entered with Stripe. A card is also needed for a deposit held in the app. A deposit the owner takes at pickup is paid to the owner directly; Velko records only its amount and never processes that payment.
 - **Required to lend:** the listing details and pickup point, your seller details (we must collect them for DAC7, and listings can't go live without them), and a Stripe payout account.
-- **Optional:** billing details (a business needs them for an invoice it can deduct), a profile photo, a business profile, messages and photos beyond what a rental needs, reviews, reports, push notifications, and location on Android. You can use Velko without them.
+- **Optional:** billing details (a business needs them for an invoice it can deduct), a profile photo, a business profile, messages and photos beyond what a rental needs, reviews, reports, push notifications, location on Android, saved searches, the calendar link, and anonymous usage statistics. You can use Velko without them.
 
 ### Where data comes from other than you
 
@@ -66,10 +69,23 @@ Velko is not required to appoint a data protection officer (GDPR Art. 37): its c
 - **Stripe**: whether your payout account is verified and can receive payouts, and the status of payments and card disputes.
 - **Other users**: messages they send you, their checks of gear you handed over or received, damage claims, reviews of you, and reports about you or your listings.
 
+## Anonymous usage statistics (optional)
+
+The first time you open the app, Velko asks whether you want to share anonymous usage statistics. If you say no, or haven't answered, nothing is sent. You can change your answer at any time in the app: Profile → Settings → Share anonymous usage.
+
+If you say yes, the app sends Velko counts of what was used, for example that a listing was opened or that step 3 of listing gear was reached. Each count carries:
+
+- the name of the event, from a short fixed list;
+- whether the app is the iPhone or the Android one, and its version;
+- a random number that is made new each time the app starts and is never stored on your phone;
+- up to a few short details, such as the sport.
+
+It does not carry your account, your name or email, a device or advertising identifier, your location, or anything you typed. The counts are stored in Velko's own database (Supabase, in the EU), not sent to an analytics company, and can't be tied back to you or to your account. They are deleted after 13 months.
+
 ## What Velko does not do
 
 - No advertising and no advertising identifiers.
-- No analytics or tracking SDKs, and no tracking across other apps or websites.
+- No third-party analytics or tracking SDKs, and no tracking across other apps or websites.
 - No selling or renting your data.
 - No access to your contacts, and no precise or background location.
 
@@ -86,12 +102,14 @@ Velko is not required to appoint a data protection officer (GDPR Art. 37): its c
 | Deciding deposit claims, preventing fraud and abuse (including rate limits), crash and diagnostic reports to fix defects | Legitimate interests (Art. 6(1)(f)) |
 | Recording your 18+ confirmation and Terms acceptance | Legitimate interests (proving the contract) |
 | Push notifications; approximate location on Android | Your consent, given through your phone's permission prompt |
+| Saved searches and the calendar link, which you set up yourself | Performance of the contract (Art. 6(1)(b)) |
+| Anonymous usage statistics | Your consent, given in the app (Art. 6(1)(a)) |
 
 </div>
 
 Velko is a micro or small enterprise, so the trader-traceability duty of the Digital Services Act (Art. 30) doesn't apply to it (Art. 29). It still asks business owners for those details, on the bases above.
 
-**Withdrawing consent.** You can turn off notifications or location at any time in your phone's settings (iPhone: Settings → Velko; Android: Settings → Apps → Velko → Permissions or Notifications). That doesn't affect anything done before, and the rest of the app keeps working.
+**Withdrawing consent.** You can turn off notifications or location at any time in your phone's settings (iPhone: Settings → Velko; Android: Settings → Apps → Velko → Permissions or Notifications). That doesn't affect anything done before, and the rest of the app keeps working. You can stop sharing anonymous usage statistics in the app: Profile → Settings → Share anonymous usage.
 
 **Automated decisions.** Velko doesn't make decisions about you based solely on automated processing that have legal or similarly significant effects (GDPR Art. 22). Reports, damage claims under review and account suspensions are decided by a person. Automated limits on how often you can send messages, file reports or make requests only make you wait.
 
@@ -109,6 +127,8 @@ Each of these providers processes data for us to run the service:
 - **Invoicing.** Velko issues the invoices and credit notes for its fees in the Portuguese Tax Authority's own invoicing service (Portal das Finanças), and emails them to you. When volume makes it worthwhile, Velko will issue them through **InvoiceXpress** (Portugal), certified invoicing software, instead; this policy will say so. An invoice carries your billing details if you gave them, or "Consumidor Final" if you didn't. The Tax Authority receives every invoice in any case, as Portuguese law requires.
 
 Velko's **accountant** receives the invoices to keep Velko's accounts, under their professional duty of confidentiality. The **European Commission's VIES service** and the tax authority of the business's country receive an EU business's VAT number when we check it.
+
+**Forecasts.** The wave, wind and water forecasts on gear pages in Portugal come from IPMA, the Portuguese Institute for Sea and Atmosphere. Velko's server asks IPMA for the forecast of a listing's public area; nothing about you or your phone is sent to IPMA.
 
 **Stripe** processes rental payments (Multibanco, MB WAY and card), deposits and owner payouts. For identity checks of owners (Stripe Connect onboarding), fraud prevention and its own legal obligations, Stripe is an **independent controller**, not a processor for us. See [Stripe's Privacy Policy](https://stripe.com/privacy) and, for owners, the [Stripe Connected Account Agreement](https://stripe.com/legal/connect-account).
 
@@ -141,6 +161,9 @@ These transfers rely on the EU–US Data Privacy Framework where the provider is
 | Data | Kept for |
 | --- | --- |
 | Account, listings, saved items | Until you delete your account |
+| Saved searches | Until you remove them or delete your account |
+| Calendar link | Until you replace it or delete your account |
+| Anonymous usage statistics | 13 months. They can't be tied to you, so deleting your account doesn't remove them |
 | Profile photo | Until you change or remove it, or delete your account. The old file is deleted within a day or two |
 | Messages and handover/return photos of a rental, and the handover PIN record | 36 months after the rental ends, then deleted |
 | Damage claim and condition-report photos, condition reports, and the text of claims and replies | 36 months after the rental ends and any claim or card dispute about it is settled. Never while one is still open. Claim amounts and outcomes are kept as accounting records. |
