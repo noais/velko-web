@@ -3,7 +3,7 @@ layout: ../../layouts/Document.astro
 title: Velko — Política de Privacidade
 description: Como a Velko, a app de aluguer de equipamento de desportos aquáticos, recolhe, usa e protege os seus dados.
 heading: Política de Privacidade
-lastUpdated: 9 de dezembro de 2026
+lastUpdated: 16 de dezembro de 2026
 lang: pt
 alternate:
   href: /privacy/
@@ -50,13 +50,16 @@ A Velko não está obrigada a designar um encarregado de proteção de dados (ar
   - Um *token* de notificações, se ativar as notificações.
   - **Relatórios de falhas e de diagnóstico**, enviados automaticamente quando a app falha ou bloqueia (e, no iPhone, quando usa quantidades invulgares de bateria ou armazenamento): o que correu mal na app, o modelo do dispositivo e as versões da app e do sistema operativo. No iPhone vêm do MetricKit da Apple; no Android, do registo de falhas e de "app sem resposta" da própria app. Os relatórios enviados com sessão iniciada ficam associados à sua conta. Usamo-los apenas para encontrar e corrigir problemas.
 - **Localização (só Android, opcional).** Se o permitir, a app Android usa uma vez a sua **localização aproximada** para pesquisar perto de si. Não é guardada pela Velko. A app iOS não usa a localização do dispositivo.
+- **Pesquisas guardadas (opcional).** Se pedir para ser avisado de equipamento novo, o desporto, o tipo de equipamento e o local de cada pesquisa que guardar. Só os usamos para lhe enviar esse aviso.
+- **Ligação de calendário (opcional).** Se adicionar os seus alugueres ao seu próprio calendário, a Velko cria uma ligação privada que mostra os seus alugueres confirmados (o equipamento, as datas e a zona) a quem a tiver. Guarde-a só para si. Substituí-la nas Definições faz com que a antiga deixe de funcionar.
+- **Estatísticas de utilização anónimas (opcional).** Só se disser que sim quando a app perguntar. Não ficam ligadas a si: veja «Estatísticas de utilização anónimas» abaixo.
 
 ### O que tem de fornecer, e o que é opcional
 
 - **Obrigatório para ter conta:** um endereço de email (ou uma conta Apple ou Google), um nome de apresentação, e a aceitação dos Termos com a confirmação de que tem 18 anos ou mais. Sem eles não podemos abrir uma conta.
 - **Obrigatório para reservar:** os dados da reserva e a declaração de segurança no pagamento. Para pagar: uma referência Multibanco, um número MB WAY ou um cartão, indicados à Stripe. É também necessário um cartão para uma caução guardada na app. Uma caução que o proprietário recebe no levantamento é paga diretamente ao proprietário; a Velko regista apenas o valor e nunca processa esse pagamento.
 - **Obrigatório para emprestar:** os dados do anúncio e o local de levantamento, os seus dados de vendedor (temos de os recolher por causa da DAC7, e os anúncios não ficam visíveis sem eles) e uma conta de pagamentos Stripe.
-- **Opcional:** dados de faturação (uma empresa precisa deles para uma fatura que possa deduzir), fotografia de perfil, perfil de empresa, mensagens e fotografias além do que o aluguer exige, avaliações, denúncias, notificações e localização no Android. Pode usar a Velko sem eles.
+- **Opcional:** dados de faturação (uma empresa precisa deles para uma fatura que possa deduzir), fotografia de perfil, perfil de empresa, mensagens e fotografias além do que o aluguer exige, avaliações, denúncias, notificações, localização no Android, pesquisas guardadas, a ligação de calendário e as estatísticas de utilização anónimas. Pode usar a Velko sem eles.
 
 ### De onde vêm os dados, além de si
 
@@ -64,10 +67,23 @@ A Velko não está obrigada a designar um encarregado de proteção de dados (ar
 - **Stripe**: se a sua conta de pagamentos está verificada e pode receber pagamentos, e o estado dos pagamentos e das disputas de cartão.
 - **Outros utilizadores**: mensagens que lhe enviam, as verificações que fazem do equipamento que entregou ou recebeu, reclamações por danos, avaliações sobre si e denúncias sobre si ou os seus anúncios.
 
+## Estatísticas de utilização anónimas (opcional)
+
+Da primeira vez que abre a app, a Velko pergunta se quer partilhar estatísticas de utilização anónimas. Se disser que não, ou se ainda não respondeu, nada é enviado. Pode mudar a resposta a qualquer momento na app: Perfil → Definições → Partilhar utilização anónima.
+
+Se disser que sim, a app envia à Velko contagens do que foi usado, por exemplo que um anúncio foi aberto ou que se chegou ao passo 3 de anunciar equipamento. Cada contagem inclui:
+
+- o nome do evento, de uma lista curta e fixa;
+- se a app é a do iPhone ou a do Android, e a sua versão;
+- um número aleatório criado de novo sempre que a app arranca e que nunca é guardado no telemóvel;
+- no máximo alguns detalhes curtos, como o desporto.
+
+Não inclui a sua conta, o seu nome ou email, um identificador do dispositivo ou de publicidade, a sua localização, nem nada do que escreveu. As contagens ficam na base de dados da própria Velko (Supabase, na UE), não são enviadas a nenhuma empresa de análise e não podem ser ligadas a si nem à sua conta. São apagadas ao fim de 13 meses.
+
 ## O que a Velko não faz
 
 - Não tem publicidade nem identificadores de publicidade.
-- Não usa SDKs de análise ou rastreamento, nem o segue noutras apps ou sites.
+- Não usa SDKs de análise ou rastreamento de terceiros, nem o segue noutras apps ou sites.
 - Não vende nem aluga os seus dados.
 - Não acede aos seus contactos, nem à localização precisa ou em segundo plano.
 
@@ -84,12 +100,14 @@ A Velko não está obrigada a designar um encarregado de proteção de dados (ar
 | Decidir reclamações sobre cauções, prevenir fraude e abusos (incluindo limites de utilização), relatórios de falhas e de diagnóstico para corrigir defeitos | Interesses legítimos (art. 6.º, n.º 1, al. f)) |
 | Registar a confirmação de idade e a aceitação dos Termos | Interesses legítimos (prova do contrato) |
 | Notificações; localização aproximada no Android | O seu consentimento, dado no pedido de permissão do telemóvel |
+| Pesquisas guardadas e a ligação de calendário, que configura por si | Execução do contrato (art. 6.º, n.º 1, al. b)) |
+| Estatísticas de utilização anónimas | O seu consentimento, dado na app (art. 6.º, n.º 1, al. a)) |
 
 </div>
 
 A Velko é uma micro ou pequena empresa, por isso o dever de rastreabilidade dos profissionais do Regulamento dos Serviços Digitais (art. 30.º) não se lhe aplica (art. 29.º). Mesmo assim, pede esses dados às empresas proprietárias, com os fundamentos acima.
 
-**Retirar o consentimento.** Pode desativar as notificações ou a localização a qualquer momento nas definições do telemóvel (iPhone: Definições → Velko; Android: Definições → Apps → Velko → Autorizações ou Notificações). Isso não afeta o que foi feito antes, e o resto da app continua a funcionar.
+**Retirar o consentimento.** Pode desativar as notificações ou a localização a qualquer momento nas definições do telemóvel (iPhone: Definições → Velko; Android: Definições → Apps → Velko → Autorizações ou Notificações). Isso não afeta o que foi feito antes, e o resto da app continua a funcionar. Pode deixar de partilhar as estatísticas de utilização anónimas na app: Perfil → Definições → Partilhar utilização anónima.
 
 **Decisões automatizadas.** A Velko não toma decisões sobre si baseadas exclusivamente em tratamento automatizado que produzam efeitos jurídicos ou que o afetem de forma igualmente significativa (art. 22.º do RGPD). Denúncias, reclamações por danos em apreciação e suspensões de contas são decididas por uma pessoa. Os limites automáticos à frequência com que pode enviar mensagens, denúncias ou pedidos apenas o fazem esperar.
 
@@ -107,6 +125,8 @@ Cada um destes prestadores trata dados por nossa conta para prestar o serviço:
 - **Faturação.** A Velko emite as faturas e notas de crédito das suas taxas no serviço de faturação da própria Autoridade Tributária (Portal das Finanças) e envia-lhas por email. Quando o volume o justificar, passará a emiti-las através da **InvoiceXpress** (Portugal), software de faturação certificado; esta política indicá-lo-á. Uma fatura inclui os seus dados de faturação, se os indicou, ou "Consumidor Final", se não os indicou. A Autoridade Tributária recebe sempre todas as faturas, como a lei portuguesa exige.
 
 O **contabilista** da Velko recebe as faturas para manter a contabilidade da Velko, sujeito ao seu dever profissional de sigilo. O **serviço VIES da Comissão Europeia** e a autoridade tributária do país da empresa recebem o número de IVA de uma empresa da UE quando o verificamos.
+
+**Previsões.** As previsões de ondas, vento e água nas páginas do equipamento em Portugal vêm do IPMA, o Instituto Português do Mar e da Atmosfera. O servidor da Velko pede ao IPMA a previsão da zona pública de um anúncio; nada sobre si ou o seu telemóvel é enviado ao IPMA.
 
 A **Stripe** processa os pagamentos dos alugueres (Multibanco, MB WAY e cartão), as cauções e os pagamentos aos proprietários. Na verificação de identidade dos proprietários (registo no Stripe Connect), na prevenção de fraude e nas suas próprias obrigações legais, a Stripe é **responsável pelo tratamento independente**, e não subcontratante da Velko. Veja a [Política de Privacidade da Stripe](https://stripe.com/privacy) e, para proprietários, o [Contrato de Conta Conectada da Stripe](https://stripe.com/legal/connect-account).
 
@@ -139,6 +159,9 @@ Estas transferências baseiam-se no Quadro de Privacidade de Dados UE-EUA quando
 | Dados | Conservados durante |
 | --- | --- |
 | Conta, anúncios, itens guardados | Até apagar a sua conta |
+| Pesquisas guardadas | Até as remover ou apagar a sua conta |
+| Ligação de calendário | Até a substituir ou apagar a sua conta |
+| Estatísticas de utilização anónimas | 13 meses. Não podem ser ligadas a si, por isso apagar a conta não as remove |
 | Fotografia de perfil | Até a mudar ou remover, ou apagar a conta. O ficheiro antigo é apagado em um ou dois dias |
 | Mensagens e fotografias de entrega/devolução de um aluguer, e o registo do PIN de entrega | 36 meses após o fim do aluguer; depois são apagados |
 | Fotografias de reclamações e de relatórios de estado, relatórios de estado, e o texto das reclamações e respostas | 36 meses após o fim do aluguer e a resolução de qualquer reclamação ou disputa de cartão sobre ele. Nunca enquanto alguma estiver em aberto. Os valores e resultados das reclamações são conservados como registos contabilísticos. |
