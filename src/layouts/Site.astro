@@ -6,12 +6,14 @@ import '@fontsource/inter/latin-700.css';
 import '@fontsource/inter/latin-800.css';
 import '@fontsource/fraunces/latin-400-italic.css';
 import '../styles/global.css';
-interface Props { title: string; description: string; locale?: 'pt' | 'en'; home?: boolean; noindex?: boolean; }
+import type { Locale } from '../data/homepage';
+import { locales } from '../data/locales';
+interface Props { title: string; description: string; locale?: Locale; home?: boolean; noindex?: boolean; }
 const { title, description, locale = 'pt', home = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://velko.win').href;
 ---
 <!doctype html>
-<html lang={locale === 'pt' ? 'pt-PT' : 'en'}>
+<html lang={locales[locale].tag}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,8 +23,7 @@ const canonical = new URL(Astro.url.pathname, 'https://velko.win').href;
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     {home && <>
-      <link rel="alternate" hreflang="pt-PT" href="https://velko.win/" />
-      <link rel="alternate" hreflang="en" href="https://velko.win/en/" />
+      {Object.values(locales).map((l) => <link rel="alternate" hreflang={l.tag} href={`https://velko.win${l.home}`} />)}
       <link rel="alternate" hreflang="x-default" href="https://velko.win/" />
     </>}
     <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
@@ -30,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, 'https://velko.win').href;
     <meta name="apple-itunes-app" content="app-id=6829442646" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Velko" />
-    <meta property="og:locale" content={locale === 'pt' ? 'pt_PT' : 'en_GB'} />
+    <meta property="og:locale" content={locales[locale].og} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -48,7 +49,7 @@ const canonical = new URL(Astro.url.pathname, 'https://velko.win').href;
       name: 'Velko',
       url: 'https://velko.win',
       description,
-      inLanguage: ['pt-PT', 'en'],
+      inLanguage: ['pt-PT', 'es', 'en'],
       publisher: { '@type': 'Organization', name: 'Velko', legalName: 'David Miguel Ferreira Unip. Lda', url: 'https://velko.win', logo: 'https://velko.win/assets/velko-wave.png' },
     })} />}
   </head>
