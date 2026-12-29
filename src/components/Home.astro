@@ -3,21 +3,22 @@ import Site from '../layouts/Site.astro';
 import Icon from './Icon.astro';
 import GooglePlayIcon from './GooglePlayIcon.astro';
 import { homepage, appLinks, type Locale } from '../data/homepage';
+import { locales } from '../data/locales';
 import { velkoOperator, complaintsBookUrl } from '../data/velkoOperator';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = homepage[locale];
+const { home, get: getUrl, privacy: privacyUrl, terms: termsUrl } = locales[locale];
+// The app screenshots exist in Portuguese and English only.
 const pt = locale === 'pt';
-const getUrl = pt ? '/get/' : '/get/?lang=en';
-const privacyUrl = pt ? '/pt/privacidade/' : '/privacy/';
-const termsUrl = pt ? '/pt/termos/' : '/terms/';
-const labels = pt ? {
+const labels = {
+  pt: {
   skip: 'Saltar para o conteúdo', mainNav: 'Navegação principal', languages: 'Idioma',
   app: 'Para iPhone e Android', image: 'O teu elemento. O teu equipamento.',
   together: 'Para quem vive a água.', demo: 'Demonstração da app · anúncios ilustrativos',
   explore: 'Explora', map: 'Encontra', handover: 'Regista',
-  exploreAlt: 'Demonstração do ecrã Explorar do Velko, com categorias e anúncios de equipamento.',
+  exploreAlt: 'Demonstração do ecrã Explorar da Velko, com categorias e anúncios de equipamento.',
   mapAlt: 'Demonstração do mapa de equipamento na app Velko.',
   handoverAlt: 'Demonstração do registo fotográfico do estado do equipamento no levantamento.',
   showcase: 'Um spot para todos os teus planos.',
@@ -25,8 +26,26 @@ const labels = pt ? {
   faqContact: 'Ficou alguma dúvida?', faqContactLink: 'Fala connosco',
   storeSmall: 'Descarregar na', playSmall: 'Obter no',
   tagTop: 'Encontra equipamento.', tagBottom: 'Segue a água.', ownerArtTop: 'Bom equipamento.', ownerArtBottom: 'Mais dias de mar.',
-  footerNav: 'Informações', complaints: 'Livro de Reclamações',
-} : {
+  footerNav: 'Informações', complaints: 'Livro de Reclamações', tabs: 'Explorar a app',
+  heroAlt: 'Ilustração de um surfista a deslizar numa onda de água turquesa.',
+  },
+  es: {
+  skip: 'Saltar al contenido', mainNav: 'Navegación principal', languages: 'Idioma',
+  app: 'Para iPhone y Android', image: 'Tu elemento. Tu material.',
+  together: 'Para quien vive el agua.', demo: 'Demostración de la app · anuncios ilustrativos',
+  explore: 'Explora', map: 'Encuentra', handover: 'Registra',
+  exploreAlt: 'Demostración de la pantalla Explorar de Velko, con categorías y anuncios de material.',
+  mapAlt: 'Demostración del mapa de material en la app Velko.',
+  handoverAlt: 'Demostración del registro fotográfico del estado del material en la recogida.',
+  showcase: 'Un spot para todos tus planes.',
+  showcaseBody: 'De la primera mirada al mapa a la última foto de la devolución. Mantén tu alquiler en un solo sitio.',
+  faqContact: '¿Te queda alguna duda?', faqContactLink: 'Habla con nosotros',
+  storeSmall: 'Descargar en el', playSmall: 'Disponible en',
+  tagTop: 'Encuentra material.', tagBottom: 'Sigue el agua.', ownerArtTop: 'Buen material.', ownerArtBottom: 'Más días de mar.',
+  footerNav: 'Información', complaints: 'Libro de reclamaciones', tabs: 'Explorar la app',
+  heroAlt: 'Ilustración de un surfista deslizándose por una ola de agua turquesa.',
+  },
+  en: {
   skip: 'Skip to content', mainNav: 'Main navigation', languages: 'Language',
   app: 'For iPhone and Android', image: 'Your element. Your equipment.',
   together: 'For a life on the water.', demo: 'App demonstration · illustrative listings',
@@ -39,8 +58,10 @@ const labels = pt ? {
   faqContact: 'Still have a question?', faqContactLink: 'Talk to us',
   storeSmall: 'Download on the', playSmall: 'Get it on',
   tagTop: 'Find your gear.', tagBottom: 'Follow the water.', ownerArtTop: 'Good gear.', ownerArtBottom: 'More good days.',
-  footerNav: 'Information', complaints: 'Complaints book',
-};
+  footerNav: 'Information', complaints: 'Complaints book', tabs: 'Explore the app',
+  heroAlt: 'A surfer riding a turquoise ocean wave, illustrated brand artwork.',
+  },
+}[locale];
 const sportImages = { surf: 'surf', kite: 'kitesurf', wing: 'wing', sup: 'sup' };
 const previews = [
   { id: 'explore', label: labels.explore, alt: labels.exploreAlt, src: `screen-explore${pt ? '-pt' : ''}.webp`, height: 1434 },
@@ -54,7 +75,7 @@ const trustIcons = ['check', 'message', 'camera'] as const;
   <a class="skip-link" href="#content">{labels.skip}</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href={pt ? '/' : '/en/'} aria-label="Velko">
+      <a class="wordmark" href={home} aria-label="Velko">
         <img src="/assets/velko-wave.webp" alt="" width="45" height="26" fetchpriority="high" />
         Velko
       </a>
@@ -65,9 +86,10 @@ const trustIcons = ['check', 'message', 'camera'] as const;
       </nav>
       <div class="header-actions">
         <nav class="language-switch" aria-label={labels.languages}>
-          <a href="/" lang="pt-PT" aria-label="Português" aria-current={pt ? 'page' : undefined}>PT</a>
-          <span aria-hidden="true">/</span>
-          <a href="/en/" lang="en" aria-label="English" aria-current={!pt ? 'page' : undefined}>EN</a>
+          {Object.entries(locales).map(([key, l], index) => <>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            <a href={l.home} lang={l.tag} aria-label={l.name} aria-current={key === locale ? 'page' : undefined}>{key.toUpperCase()}</a>
+          </>)}
         </nav>
         <a class="button button-primary header-download" href="#get-app">{t.nav.download}</a>
         <details class="mobile-menu">
@@ -98,7 +120,7 @@ const trustIcons = ['check', 'message', 'camera'] as const;
         <div class="hero-footnote"><Icon name="pin" /><span>{t.hero.note}</span></div>
       </div>
       <div class="hero-art">
-        <img class="hero-photo" src="/assets/hero-surf.webp" srcset="/assets/hero-surf-640.webp 640w, /assets/hero-surf.webp 1024w" sizes="(max-width: 700px) 100vw, 48vw" width="1024" height="1536" alt={pt ? 'Ilustração de um surfista a deslizar numa onda de água turquesa.' : 'A surfer riding a turquoise ocean wave, illustrated brand artwork.'} fetchpriority="high" />
+        <img class="hero-photo" src="/assets/hero-surf.webp" srcset="/assets/hero-surf-640.webp 640w, /assets/hero-surf.webp 1024w" sizes="(max-width: 700px) 100vw, 48vw" width="1024" height="1536" alt={labels.heroAlt} fetchpriority="high" />
         <div class="hero-image-top"><span>Surf · Kite · Wing · SUP</span><span class="image-label">Velko</span></div>
         <div class="hero-image-bottom"><p>{labels.image}</p><div class="ocean-cross" aria-hidden="true"><span></span><span></span></div></div>
       </div>
@@ -131,7 +153,7 @@ const trustIcons = ['check', 'message', 'camera'] as const;
         </div>
       </div>
       <div class="app-showcase" data-showcase>
-        <div class="preview-tabs" role="tablist" aria-label={pt ? 'Explorar a app' : 'Explore the app'}>
+        <div class="preview-tabs" role="tablist" aria-label={labels.tabs}>
           {previews.map((preview, index) => <button id={`tab-${preview.id}`} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`panel-${preview.id}`} tabindex={index === 0 ? 0 : -1} data-preview={preview.id}>{preview.label}</button>)}
         </div>
         <div class="preview-stage">
@@ -167,7 +189,7 @@ const trustIcons = ['check', 'message', 'camera'] as const;
   </main>
 
   <footer class="site-footer container">
-    <div class="footer-top"><a class="wordmark" href={pt ? '/' : '/en/'}><img src="/assets/velko-wave.webp" alt="" width="45" height="26" />Velko</a><p>{t.footer.tagline}</p><a class="footer-email" href={`mailto:${appLinks.supportEmail}`}>{appLinks.supportEmail}</a></div>
+    <div class="footer-top"><a class="wordmark" href={home}><img src="/assets/velko-wave.webp" alt="" width="45" height="26" />Velko</a><p>{t.footer.tagline}</p><a class="footer-email" href={`mailto:${appLinks.supportEmail}`}>{appLinks.supportEmail}</a></div>
     <nav class="footer-links" aria-label={labels.footerNav}><a href="/support/">{t.footer.support}</a><a href={privacyUrl}>{t.footer.privacy}</a><a href={termsUrl}>{t.footer.terms}</a><a href="/delete-account/">{t.footer.deleteAccount}</a><a href="/accessibility/">{t.footer.accessibility}</a><a href={complaintsBookUrl}>{labels.complaints}</a></nav>
     <div class="footer-bottom"><p>{velkoOperator.name} · NIPC {velkoOperator.nipc}<br />{velkoOperator.address}</p><p>© {new Date().getFullYear()} {t.footer.copyright}</p></div>
   </footer>

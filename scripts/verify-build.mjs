@@ -17,7 +17,7 @@ const attr = (source, name) => source.match(new RegExp(`(?:^|\\s)${name}=["']([^
 for (const [file, html] of documents) {
   const relative = path.relative(root, file);
   try {
-    assert.match(html, /<html[^>]+lang="(?:en|pt-PT)"/, 'Document language is required');
+    assert.match(html, /<html[^>]+lang="(?:en|es|pt-PT)"/, 'Document language is required');
     assert.match(html, /<meta name="description" content="[^"]+"/, 'Description is required');
     assert.match(html, /<link rel="canonical" href="https:\/\/velko\.win\//, 'Canonical must point to velko.win');
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, 'Each page needs one h1');
@@ -48,13 +48,14 @@ for (const [file, html] of documents) {
   } catch (error) { failures.push(`${relative}: ${error.message}`); }
 }
 
-for (const [route, lang] of [['index.html', 'pt-PT'], ['en/index.html', 'en']]) {
+for (const [route, lang] of [['index.html', 'pt-PT'], ['es/index.html', 'es'], ['en/index.html', 'en']]) {
   const html = documents.get(path.join(root, route));
   assert.ok(html, `Missing homepage ${route}`);
   assert.ok(html.includes(`lang="${lang}"`));
   for (const fragment of ['sports', 'how-it-works', 'owners', 'faq', 'get-app']) assert.ok(html.includes(`id="${fragment}"`), `Missing ${fragment}`);
   assert.match(html, /hreflang="pt-PT"/);
   assert.match(html, /hreflang="en"/);
+  assert.match(html, /hreflang="es"/);
   assert.match(html, /id6829442646/);
   assert.match(html, /dev\.velko\.android/);
   assert.doesNotMatch(html, /\b(?:Launching in Portugal|ahead of launch|PREPARE_FOR_SUBMISSION)\b/);
@@ -71,4 +72,4 @@ assert.ok(await stat(path.join(root, 'assets/download-qr.svg')));
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;
-} else console.log(`Verified ${htmlFiles.length} pages, ${references} local references, PT/EN metadata, app destinations, policy versions and sitemap.`);
+} else console.log(`Verified ${htmlFiles.length} pages, ${references} local references, PT/ES/EN metadata, app destinations, policy versions and sitemap.`);
